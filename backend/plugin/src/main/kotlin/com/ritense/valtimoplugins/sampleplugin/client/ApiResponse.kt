@@ -35,7 +35,7 @@ data class Timezone(
 )
 
 data class ApiResponse(
-    val result: ResponseEntity<Timezone?>? = null,
+    val result: ResponseEntity<Timezone>? = null,
     val responseStatus: String? = null,
     val error: String? = null,
 )
