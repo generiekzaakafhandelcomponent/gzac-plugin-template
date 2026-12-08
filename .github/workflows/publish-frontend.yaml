@@ -40,7 +40,8 @@ jobs:
       # NOTE: `since_last_remote_commit: true` is implied by default and falls back to the previous local commit.
 
   Build-and-publish:
-    if: needs.changed_files.outputs.any_changed == 'true'
+    # The template itself is not released; plugins created from it (other repositories) do publish.
+    if: github.repository != 'generiekzaakafhandelcomponent/gzac-plugin-template' && needs.changed_files.outputs.any_changed == 'true'
     runs-on: ubuntu-latest
     needs: changed_files
     strategy:
